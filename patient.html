@@ -184,6 +184,11 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
     <div class="desc">Vous êtes déjà sous traitement PPC et venez pour le renouvellement annuel.</div>
   </div>
 
+  <div class="mode-card" data-mode="oam">
+    <div class="title">Suivi d'orthèse d'avancée mandibulaire <span class="badge">suivi</span></div>
+    <div class="desc">Vous portez une orthèse (gouttière) la nuit pour traiter vos apnées ou vos ronflements, et venez pour son contrôle.</div>
+  </div>
+
   <div class="info-box" style="margin-top:18px">
     <strong>ℹ️ En cas de doute</strong> : choisissez "Première consultation — adulte". Votre médecin ajustera si besoin.
   </div>
@@ -605,22 +610,7 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
 
   <!-- ===== SECTION 10 : ISI ===== -->
   <div class="section" data-section="10" style="display:none">
-    <h2>11. Index de sévérité de l'insomnie (ISI)</h2>
-    <p class="small">Évaluez vos <strong>problèmes de sommeil au cours des 2 dernières semaines</strong>.</p>
-
-    <div id="isi-questions"></div>
-
-    <p style="text-align:right;font-weight:600;color:#5F3F1B;margin-top:12px" id="isi-total">Total : 0 / 28</p>
-
-    <div class="nav">
-      <button class="btn secondary" data-prev="9">← Retour</button>
-      <button class="btn" data-next="11">Suivant →</button>
-    </div>
-  </div>
-
-  <!-- ===== SECTION 11 : SPIELMAN (insomnie, optionnel) ===== -->
-  <div class="section" data-section="11" style="display:none">
-    <h2>12. Insomnie</h2>
+    <h2>11. Insomnie</h2>
 
     <div class="card">
       <h3>Souffrez-vous d'insomnie ?</h3>
@@ -630,6 +620,26 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
         <label class="opt" style="flex:1;text-align:center" data-name="insomnie" data-v="non">Non</label>
       </div>
     </div>
+
+    <!-- L'ISI ne s'ouvre que si le patient répond « Oui ». -->
+    <div id="bloc-isi" style="display:none">
+    <h3>Index de sévérité de l'insomnie (ISI)</h3>
+    <p class="small">Évaluez vos <strong>problèmes de sommeil au cours des 2 dernières semaines</strong>.</p>
+
+    <div id="isi-questions"></div>
+
+    <p style="text-align:right;font-weight:600;color:#5F3F1B;margin-top:12px" id="isi-total">Total : 0 / 28</p>
+    </div>
+
+    <div class="nav">
+      <button class="btn secondary" data-prev="9">← Retour</button>
+      <button class="btn" id="btn-apres-insomnie">Terminer et générer le QR code →</button>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 11 : SPIELMAN (insomnie, optionnel) ===== -->
+  <div class="section" data-section="11" style="display:none">
+    <h2>12. Votre insomnie en détail</h2>
 
     <div id="bloc-insomnie" style="display:none">
     <p class="small">Ces questions permettent de mieux comprendre votre insomnie : ce qui l'a préparée, déclenchée, et ce qui l'entretient.</p>
@@ -1100,6 +1110,208 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
     <div class="nav">
       <button class="btn secondary" data-prev="6">← Retour</button>
       <button class="btn" id="btn-finish-ppc">Terminer et générer le QR code →</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================ ÉTAPE 3d : SUIVI D'ORTHÈSE (OAM) ============================ -->
+<!-- Les réponses partent dans « q » sous des clés en x… ; leur sens médical est
+     dans static/qr_oam.js (formulaires polygraphie et polysomnographie).
+     Ne jamais changer l'ordre des réponses sans changer ce fichier. -->
+<div class="step" id="step-form-oam">
+  <div class="progress">
+    <span data-progress-label>Section 1 / 5</span>
+    <div class="progress-bar"><div class="progress-fill" data-progress-fill style="width:20%"></div></div>
+  </div>
+
+  <!-- ===== OAM SECTION 1 : INFOS ===== -->
+  <div class="section" data-section="0">
+    <h2>1. Vos informations</h2>
+    <p class="small">Vous portez une <strong>orthèse d'avancée mandibulaire</strong>. Ce questionnaire prend environ 3 minutes.</p>
+    <div class="card">
+      <div class="row">
+        <div>
+          <h3>Nom</h3>
+          <input type="text" id="oam-nom" placeholder="votre nom" autocomplete="off">
+        </div>
+        <div>
+          <h3>Prénom</h3>
+          <input type="text" id="oam-prenom" placeholder="votre prénom" autocomplete="off">
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="col-pleine">
+          <h3>Date de naissance</h3>
+          <div class="ddn" data-ddn="oam-ddn">
+            <input type="number" id="oam-ddn-j" inputmode="numeric" placeholder="JJ"
+                   min="1" max="31" maxlength="2" aria-label="Jour de naissance">
+            <span class="ddn-sep">/</span>
+            <input type="number" id="oam-ddn-m" inputmode="numeric" placeholder="MM"
+                   min="1" max="12" maxlength="2" aria-label="Mois de naissance">
+            <span class="ddn-sep">/</span>
+            <input type="number" id="oam-ddn-a" inputmode="numeric" placeholder="AAAA"
+                   min="1900" max="2030" maxlength="4" aria-label="Annee de naissance">
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>
+          <h3>Âge</h3>
+          <input type="number" id="oam-age" min="15" max="120" placeholder="ex : 55" inputmode="numeric">
+        </div>
+        <div>
+          <h3>Genre</h3>
+          <div class="options" style="flex-direction:row;gap:8px">
+            <label class="opt" style="flex:1;text-align:center" data-name="oam-genre" data-v="M">Homme</label>
+            <label class="opt" style="flex:1;text-align:center" data-name="oam-genre" data-v="F">Femme</label>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div>
+          <h3>Poids actuel (kg)</h3>
+          <input type="number" id="oam-poids" min="30" max="300" step="0.1" placeholder="ex : 80" inputmode="decimal">
+        </div>
+        <div>
+          <h3>Taille (cm)</h3>
+          <input type="number" id="oam-taille" min="100" max="230" placeholder="ex : 175" inputmode="numeric">
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn" data-next="1">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ===== OAM SECTION 2 : PORT DE L'ORTHÈSE ===== -->
+  <div class="section" data-section="1" style="display:none">
+    <h2>2. Votre orthèse</h2>
+    <div class="card">
+      <h3>Depuis combien de temps la portez-vous ?</h3>
+      <div class="options" data-q="xd"><label class="opt" data-v="0">Moins de 3 mois</label><label class="opt" data-v="1">3 à 6 mois</label><label class="opt" data-v="2">6 mois à 1 an</label><label class="opt" data-v="3">1 à 2 ans</label><label class="opt" data-v="4">Plus de 2 ans</label></div>
+    </div>
+    <div class="card">
+      <h3>Combien de nuits par semaine la portez-vous ?</h3>
+      <div class="options" data-q="xn"><label class="opt" data-v="0">Toutes les nuits</label><label class="opt" data-v="1">5 à 6 nuits par semaine</label><label class="opt" data-v="2">3 à 4 nuits par semaine</label><label class="opt" data-v="3">1 à 2 nuits par semaine</label><label class="opt" data-v="4">Je ne la porte plus</label></div>
+    </div>
+    <div class="card" data-si="q.xn !== undefined &amp;&amp; q.xn &lt; 4">
+      <h3>Les nuits où vous la portez</h3>
+      <div class="options" data-q="xt"><label class="opt" data-v="0">Je la garde toute la nuit</label><label class="opt" data-v="1">Je la retire en cours de nuit</label><label class="opt" data-v="2">Je la perds en dormant</label></div>
+    </div>
+    <div class="card" data-si="q.xn &gt; 0 || q.xt &gt; 0">
+      <h3>Pourquoi ne la portez-vous pas toutes les nuits, ou toute la nuit ?</h3>
+      <p class="small">Plusieurs réponses possibles.</p>
+      <div class="chips" data-qm="xr"><label class="chip" data-v="0">Elle me fait mal</label><label class="chip" data-v="1">Elle me gêne</label><label class="chip" data-v="2">J'oublie de la mettre</label><label class="chip" data-v="3">Elle est cassée ou abîmée</label><label class="chip" data-v="4">Elle ne m'aide pas</label><label class="chip" data-v="5">J'ai des soins dentaires en cours</label><label class="chip" data-v="6">Autre raison</label></div>
+    </div>
+    <div class="card">
+      <h3>Votre dernier contrôle chez le dentiste ou l'orthodontiste qui suit l'orthèse</h3>
+      <div class="options" data-q="xc"><label class="opt" data-v="0">Il y a moins de 6 mois</label><label class="opt" data-v="1">Il y a 6 mois à 1 an</label><label class="opt" data-v="2">Il y a plus d'un an</label><label class="opt" data-v="3">Aucun depuis la pose de l'orthèse</label></div>
+    </div>
+    <div class="nav">
+      <button class="btn secondary" data-prev="0">← Retour</button>
+      <button class="btn" data-next="2">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ===== OAM SECTION 3 : DOULEURS ET GÊNES ===== -->
+  <div class="section" data-section="2" style="display:none">
+    <h2>3. Douleurs et gênes</h2>
+    <p class="small">Depuis que vous portez l'orthèse, ressentez-vous une douleur <strong>au réveil ou dans la journée</strong> aux endroits suivants ?</p>
+    <div class="card">
+      <h3>Mâchoire, juste devant l'oreille</h3>
+      <p class="small">à l'ouverture de la bouche ou en mâchant</p>
+      <div class="options" data-q="x1"><label class="opt" data-v="0">Jamais</label><label class="opt" data-v="1">Parfois</label><label class="opt" data-v="2">Souvent</label><label class="opt" data-v="3">Tous les matins</label></div>
+    </div>
+    <div class="card">
+      <h3>Muscles des joues ou des tempes</h3>
+      <p class="small">mâchoire fatiguée ou courbaturée au réveil</p>
+      <div class="options" data-q="x2"><label class="opt" data-v="0">Jamais</label><label class="opt" data-v="1">Parfois</label><label class="opt" data-v="2">Souvent</label><label class="opt" data-v="3">Tous les matins</label></div>
+    </div>
+    <div class="card">
+      <h3>Dents</h3>
+      <p class="small">dents sensibles ou douloureuses, sensation de pression</p>
+      <div class="options" data-q="x3"><label class="opt" data-v="0">Jamais</label><label class="opt" data-v="1">Parfois</label><label class="opt" data-v="2">Souvent</label><label class="opt" data-v="3">Tous les matins</label></div>
+    </div>
+    <div class="card">
+      <h3>Gencives, langue ou intérieur des joues</h3>
+      <p class="small">irritation, frottement, petite plaie</p>
+      <div class="options" data-q="x4"><label class="opt" data-v="0">Jamais</label><label class="opt" data-v="1">Parfois</label><label class="opt" data-v="2">Souvent</label><label class="opt" data-v="3">Tous les matins</label></div>
+    </div>
+    <div class="card">
+      <h3>Maux de tête au réveil</h3>
+      <div class="options" data-q="x5"><label class="opt" data-v="0">Jamais</label><label class="opt" data-v="1">Parfois</label><label class="opt" data-v="2">Souvent</label><label class="opt" data-v="3">Tous les matins</label></div>
+    </div>
+    <div class="card" data-si="(q.x1||0)+(q.x2||0)+(q.x3||0)+(q.x4||0)+(q.x5||0) > 0">
+      <h3>Quand la douleur est la plus forte, combien vaut-elle ?</h3>
+      <p class="small">0 = aucune douleur • 10 = la pire douleur imaginable</p>
+      <div class="options echelle10" data-q="xi"><label class="opt" data-v="0">0</label><label class="opt" data-v="1">1</label><label class="opt" data-v="2">2</label><label class="opt" data-v="3">3</label><label class="opt" data-v="4">4</label><label class="opt" data-v="5">5</label><label class="opt" data-v="6">6</label><label class="opt" data-v="7">7</label><label class="opt" data-v="8">8</label><label class="opt" data-v="9">9</label><label class="opt" data-v="10">10</label></div>
+    </div>
+    <div class="card" data-si="(q.x1||0)+(q.x2||0)+(q.x3||0)+(q.x4||0)+(q.x5||0) > 0">
+      <h3>Une fois l'orthèse retirée, la douleur disparaît</h3>
+      <div class="options" data-q="xu"><label class="opt" data-v="0">En moins de 30 minutes</label><label class="opt" data-v="1">Dans la matinée</label><label class="opt" data-v="2">Elle dure toute la journée</label></div>
+    </div>
+    <div class="card">
+      <h3>Avez-vous remarqué autre chose ?</h3>
+      <p class="small">Plusieurs réponses possibles.</p>
+      <div class="chips" data-qm="xg" data-excl="0"><label class="chip" data-v="0">Rien de tout cela</label><label class="chip" data-v="1">Trop de salive</label><label class="chip" data-v="2">Bouche sèche</label><label class="chip" data-v="3">Le matin, mes dents ne s'emboîtent pas comme d'habitude, puis cela revient</label><label class="chip" data-v="4">Mes dents ont bougé, ou ma bouche ne se ferme plus comme avant, toute la journée</label><label class="chip" data-v="5">Ma mâchoire craque ou claque</label><label class="chip" data-v="6">Ma mâchoire se bloque (difficulté à ouvrir ou à fermer la bouche)</label><label class="chip" data-v="7">Une dent bouge, ou une couronne ou un bridge s'est décollé</label><label class="chip" data-v="8">Nausées ou sensation d'étouffer avec l'orthèse</label><label class="chip" data-v="9">L'orthèse est abîmée ou ne tient plus bien</label></div>
+    </div>
+    <div class="nav">
+      <button class="btn secondary" data-prev="1">← Retour</button>
+      <button class="btn" data-next="3">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ===== OAM SECTION 4 : RÉSULTAT RESSENTI ===== -->
+  <div class="section" data-section="3" style="display:none">
+    <h2>4. Le résultat pour vous</h2>
+    <div class="card">
+      <h3>Vos ronflements, d'après votre entourage</h3>
+      <div class="options" data-q="xs"><label class="opt" data-v="0">Ils ont disparu</label><label class="opt" data-v="1">Ils ont nettement diminué</label><label class="opt" data-v="2">Ils ont un peu diminué</label><label class="opt" data-v="3">Ils n'ont pas changé</label><label class="opt" data-v="4">Je ne sais pas</label></div>
+    </div>
+    <div class="card">
+      <h3>Votre entourage remarque-t-il encore des pauses dans votre respiration ?</h3>
+      <div class="options" style="flex-direction:row;gap:8px" data-q="xa"><label class="opt" style="flex:1;text-align:center" data-v="0">Non</label><label class="opt" style="flex:1;text-align:center" data-v="1">Oui</label><label class="opt" style="flex:1;text-align:center" data-v="2">Je ne sais pas</label></div>
+    </div>
+    <div class="card">
+      <h3>Votre sommeil, depuis l'orthèse</h3>
+      <div class="options" data-q="xq"><label class="opt" data-v="0">Bien meilleur</label><label class="opt" data-v="1">Un peu meilleur</label><label class="opt" data-v="2">Inchangé</label><label class="opt" data-v="3">Moins bon</label></div>
+    </div>
+    <div class="card">
+      <h3>Votre fatigue ou votre envie de dormir dans la journée</h3>
+      <div class="options" data-q="xf"><label class="opt" data-v="0">Bien améliorée</label><label class="opt" data-v="1">Un peu améliorée</label><label class="opt" data-v="2">Inchangée</label><label class="opt" data-v="3">Aggravée</label></div>
+    </div>
+    <div class="card">
+      <h3>Dans l'ensemble, êtes-vous satisfait(e) de votre orthèse ?</h3>
+      <p class="small">0 = pas du tout • 10 = tout à fait</p>
+      <div class="options echelle10" data-q="xz"><label class="opt" data-v="0">0</label><label class="opt" data-v="1">1</label><label class="opt" data-v="2">2</label><label class="opt" data-v="3">3</label><label class="opt" data-v="4">4</label><label class="opt" data-v="5">5</label><label class="opt" data-v="6">6</label><label class="opt" data-v="7">7</label><label class="opt" data-v="8">8</label><label class="opt" data-v="9">9</label><label class="opt" data-v="10">10</label></div>
+    </div>
+    <div class="card">
+      <h3>Souhaitez-vous continuer ce traitement ?</h3>
+      <div class="options" data-q="xk"><label class="opt" data-v="0">Oui</label><label class="opt" data-v="1">Oui, mais avec des réglages</label><label class="opt" data-v="2">Non, je préférerais un autre traitement</label></div>
+    </div>
+    <div class="nav">
+      <button class="btn secondary" data-prev="2">← Retour</button>
+      <button class="btn" data-next="4">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- ===== OAM SECTION 5 : EPWORTH ===== -->
+  <div class="section" data-section="4" style="display:none">
+    <h2>5. Échelle d'Epworth</h2>
+    <p class="small">Évaluez votre <strong>somnolence dans la journée</strong>, ces derniers temps, avec l'orthèse. Pour chaque situation, indiquez la probabilité que vous vous endormiez ou somnoliez (pas seulement vous sentir fatigué).</p>
+    <div class="info-box">
+      <strong>Échelle :</strong><br>
+      0 = jamais&nbsp; • 1 = faible&nbsp; • 2 = moyenne&nbsp; • 3 = forte
+    </div>
+
+    <div id="oam-epworth-questions"></div>
+
+    <p style="text-align:right;font-weight:600;color:#5F3F1B;margin-top:12px" id="oam-epworth-total">Total : 0 / 24</p>
+
+    <div class="nav">
+      <button class="btn secondary" data-prev="3">← Retour</button>
+      <button class="btn" id="btn-finish-oam">Terminer et générer le QR code →</button>
     </div>
   </div>
 
@@ -1741,7 +1953,7 @@ function effacerReponses(){
 }
 
 const state = {
-  mode: null,  // 'ad' | 'pe' | 'ppc'
+  mode: null,  // 'ad' | 'pedia' | 'ppc' | 'oam'
   // Bilan TCC-I (ouvert par « Souffrez-vous d'insomnie ? » = oui)
   insomnie:null, dbas:Array(16).fill(null), psas:Array(16).fill(null), meq:Array(5).fill(null), phq:Array(2).fill(null), sec:null, situ:[], lever:'07:00',
   nom:null, prenom:null,
@@ -2024,7 +2236,7 @@ function setTotalText(ids, txt){
 }
 function updateEpworthTotal(){
   const t = state.epworth.reduce((a,b)=>a+(b||0),0)
-  setTotalText(['epworth-total','ppc-epworth-total'], `Total : ${t} / 24`)
+  setTotalText(['epworth-total','ppc-epworth-total','oam-epworth-total'], `Total : ${t} / 24`)
 }
 function updatePichotTotal(){
   const t = state.pichot.reduce((a,b)=>a+(b||0),0)
@@ -2084,6 +2296,8 @@ window.addEventListener('DOMContentLoaded', ()=>{
       show('step-form-pedia')
     } else if(state.mode === 'ppc'){
       show('step-form-ppc')
+    } else if(state.mode === 'oam'){
+      show('step-form-oam')
     } else {
       show('step-form')
     }
@@ -2161,7 +2375,7 @@ window.addEventListener('DOMContentLoaded', ()=>{
     const m = t.getMonth() - n.getMonth()
     if(m < 0 || (m === 0 && t.getDate() < n.getDate())) a--
     if(a < 0 || a > 120) return
-    ;['age','pedia-age','ppc-age'].forEach(function(id){
+    ;['age','pedia-age','ppc-age','oam-age'].forEach(function(id){
       const el = document.getElementById(id)
       if(!el || el.offsetParent === null) return
       // L'age se recalcule quand la date change, sauf s'il a ete tape a la
@@ -2204,8 +2418,13 @@ window.addEventListener('DOMContentLoaded', ()=>{
       const oui = b.dataset.v === 'oui'
       state.insomnie = oui ? 'oui' : 'non'
       document.getElementById('bloc-insomnie').style.display = oui ? '' : 'none'
+      document.getElementById('bloc-isi').style.display = oui ? '' : 'none'
+      document.getElementById('btn-apres-insomnie').textContent = oui ? 'Suivant →' : 'Terminer et générer le QR code →'
       if(oui) rendreBilanTcc()
       if(!oui){
+        state.isi = Array(ISI_ITEMS.length).fill(null)
+        document.querySelectorAll('#isi-questions .opt.on').forEach(c=>c.classList.remove('on'))
+        updateIsiTotal()
         state.dbas = Array(16).fill(null); state.psas = Array(16).fill(null); state.meq = Array(5).fill(null); state.phq = Array(2).fill(null); state.sec = null; state.situ = []
         ;['sc','pd','pc','pp'].forEach(k=>{ state[k] = [] })
         ;['chips-sc','chips-pd','chips-pc','chips-pp'].forEach(id=>{
@@ -2308,6 +2527,31 @@ window.addEventListener('DOMContentLoaded', ()=>{
   document.getElementById('ppc-heure-coucher').addEventListener('input', e=>state.heure_coucher=e.target.value||null)
   document.getElementById('ppc-heure-lever').addEventListener('input', e=>state.heure_lever=e.target.value||null)
 
+  // ====== Suivi d'orthèse : identité et Epworth (le reste passe par data-q) ======
+  document.getElementById('oam-nom').addEventListener('input', e=>state.nom=e.target.value.trim()||null)
+  document.getElementById('oam-prenom').addEventListener('input', e=>state.prenom=e.target.value.trim()||null)
+  document.getElementById('oam-age').addEventListener('input', function(e){
+    if(e.isTrusted) e.target.dataset.auto = ''
+    state.age = parseInt(e.target.value) || null
+  })
+  brancherDDN('oam-ddn', function(v){ state.ddn = v; majAgeDepuisDDN(v) })
+  document.getElementById('oam-poids').addEventListener('input', e=>state.poids=parseFloat(e.target.value.replace(',','.'))||null)
+  document.getElementById('oam-taille').addEventListener('input', e=>state.taille=parseInt(e.target.value)||null)
+  document.querySelectorAll('[data-name="oam-genre"]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-name="oam-genre"]').forEach(x=>x.classList.remove('on'))
+      b.classList.add('on')
+      state.genre = b.dataset.v
+    })
+  })
+  buildScale('oam-epworth-questions', EPWORTH_ITEMS, EPWORTH_OPTIONS, 'epworth', updateEpworthTotal)
+  document.getElementById('btn-finish-oam').addEventListener('click', generateQR)
+  // Lien direct : patient.html#oam ouvre sur le suivi d'orthèse déjà choisi.
+  if(location.hash === '#oam'){
+    const carte = document.querySelector('.mode-card[data-mode="oam"]')
+    if(carte) carte.click()
+  }
+
   // ====== Renouv PPC : chips spécifiques ======
   buildChipsIndex('chips-ppc-tol', PPC_TOLERANCE, 'tol')
   buildChipsIndex('chips-ppc-sr', PPC_SYMPTRES, 'sr')
@@ -2319,6 +2563,10 @@ window.addEventListener('DOMContentLoaded', ()=>{
 
   // Bouton final
   document.getElementById('btn-finish').addEventListener('click', generateQR)
+  // Sans insomnie déclarée, le questionnaire se termine après la question.
+  document.getElementById('btn-apres-insomnie').addEventListener('click', ()=>{
+    if(state.insomnie === 'oui') showSection(11); else generateQR()
+  })
   document.getElementById('btn-finish-pedia').addEventListener('click', generateQR)
   document.getElementById('btn-finish-ppc').addEventListener('click', generateQR)
 
@@ -2478,6 +2726,27 @@ function generateQR(){
       sr: state.sr,
       ce: state.ce,
     }
+  } else if(state.mode === 'oam'){
+    // ===== Suivi d'orthèse d'avancée mandibulaire =====
+    // Epworth : le total n'est transmis que si les 8 situations sont cotées ;
+    // sinon « ei » dit combien l'ont été, pour ne pas afficher un faux score bas.
+    const cotes = state.epworth.filter(v => v !== null && v !== undefined).length
+    const q = {}
+    Object.keys(state.q).filter(k => k[0] === 'x').forEach(k => { q[k] = state.q[k] })
+    payload = {
+      v:3,
+      m: 'oam',
+      nom: state.nom,
+      prenom: state.prenom,
+      age: state.age,
+      dn: state.ddn,
+      g: state.genre,
+      p: state.poids,
+      t: state.taille,
+      i: imc,
+      ...(cotes === state.epworth.length ? { e: state.epworth.reduce((a,b)=>a+(b||0),0) } : (cotes ? { ei: cotes } : {})),
+      q: q,
+    }
   } else {
     // ===== Mode adulte initial ('ad') =====
     const epworth = state.epworth.reduce((a,b)=>a+(b||0),0)
@@ -2533,7 +2802,9 @@ function generateQR(){
 
   deposerBilanTcc()
   rendreResumeInsomnie()
-  const json = JSON.stringify(payload)
+  // Accents écrits en \uXXXX : le lecteur USB tape le QR comme un clavier et
+  // perd les caractères accentués ; JSON.parse les restitue à la lecture.
+  const json = (s => s.replace(/[\u0080-\uffff]/g, c => '\\u' + ('000' + c.charCodeAt(0).toString(16)).slice(-4)))(JSON.stringify(payload))
   const data = 'SLEEP-V3::' + json
 
   sauvegarderReponses()
