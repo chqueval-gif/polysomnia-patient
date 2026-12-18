@@ -131,6 +131,29 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em
 </style>
 </head>
 <body>
+<!-- Aiguillage : l'affiche du cabinet du Dr Quéval mène encore ici. Ses patients
+     partent vers son questionnaire en ligne ; les autres continuent sur cette page. -->
+<div id="aiguillage-cabinet" style="display:none;position:fixed;inset:0;z-index:99999;background:#FBF7F0;overflow:auto;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#2B2A26">
+  <div style="max-width:460px;margin:0 auto;padding:48px 22px">
+    <h1 style="font-size:24px;line-height:1.25;margin:0 0 10px">Questionnaire de sommeil</h1>
+    <p style="font-size:17px;line-height:1.5;margin:0 0 26px">Avec quel médecin avez-vous rendez-vous ?</p>
+    <a id="aiguillage-oui" href="https://monparcourssommeil.fr/q/queval" style="display:block;text-align:center;background:#5F6B3A;color:#fff;text-decoration:none;font-size:18px;font-weight:600;padding:18px 16px;border-radius:12px;margin-bottom:14px">Dr Quéval (Calais)</a>
+    <button id="aiguillage-non" type="button" style="display:block;width:100%;text-align:center;background:#fff;color:#2B2A26;border:1px solid #B9B2A3;font-size:18px;font-weight:600;padding:18px 16px;border-radius:12px;cursor:pointer">Un autre médecin</button>
+  </div>
+</div>
+<script>
+(function(){
+  var e=document.getElementById('aiguillage-cabinet');
+  var vu=false;
+  try{vu=sessionStorage.getItem('aiguillage_cabinet')==='autre'}catch(_){}
+  if(vu||/[?&]classique=1/.test(location.search))return;
+  e.style.display='block';
+  document.getElementById('aiguillage-non').addEventListener('click',function(){
+    try{sessionStorage.setItem('aiguillage_cabinet','autre')}catch(_){}
+    e.style.display='none';
+  });
+})();
+</script>
 
 <!-- ============================ ÉTAPE 1 : ACCUEIL + CONSENTEMENT ============================ -->
 <div class="step active" id="step-welcome">
